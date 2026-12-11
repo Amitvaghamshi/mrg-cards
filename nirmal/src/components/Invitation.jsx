@@ -24,7 +24,7 @@ const PROGRAM = [
       {
         when: '12 feb 7:00 AM',
         title: 'Mandap Muhurat',
-        image: 'https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?auto=format&fit=crop&w=1000&q=80',
+        image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80',
         note: 'Sacred beginning of the day',
       },
       {
