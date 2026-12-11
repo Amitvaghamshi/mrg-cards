@@ -78,7 +78,17 @@ export default function Invitation() {
   useEffect(() => {
     window.scrollTo(0, 0)
     const id = setInterval(() => setLeft(timeLeft()), 1000)
-    return () => clearInterval(id)
+    const nodes = document.querySelectorAll('.reveal')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('is-in')
+      })
+    }, { threshold: 0.16 })
+    nodes.forEach((node) => observer.observe(node))
+    return () => {
+      clearInterval(id)
+      observer.disconnect()
+    }
   }, [])
 
   const counts = [
@@ -91,10 +101,25 @@ export default function Invitation() {
   return (
     <div className="invite">
       <section className="hero">
-        <img src="/outdoor.jpg" alt="Parth and Dayu" />
-        <div className="hero-shade" />
-        <div className="hero-copy">
+        <div className="petals" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => (
+            <span
+              key={i}
+              className={i % 2 ? 'sway-b' : ''}
+              style={{
+                left: `${6 + ((i * 13) % 88)}%`,
+                animationDelay: `${-i * 0.7}s`,
+                animationDuration: `${11 + (i % 5)}s`,
+              }}
+            />
+          ))}
+        </div>
+        <div className="hero-stage">
           <p className="hero-kicker">We&apos;re getting married</p>
+          <figure className="hero-frame">
+            <img src="/outdoor.jpg" alt="Parth and Dayu" />
+            <span className="hero-sweep" />
+          </figure>
           <h1>
             <span>Parth</span>
             <em>&</em>
@@ -106,7 +131,7 @@ export default function Invitation() {
       </section>
 
       <main>
-        <section id="welcome" className="block">
+        <section id="welcome" className="block reveal">
           <p className="welcome">
             We are honored to welcome you to the wedding ceremony of Parth & Dayu.
             As they begin their journey together in faith and love, we thank you for being
@@ -117,13 +142,13 @@ export default function Invitation() {
           </figure>
         </section>
 
-        <section className="block">
+        <section className="block reveal">
           <Heading>Scratch to Reveal</Heading>
           <Scratch />
           <button type="button" className="pill" onClick={saveDate}>Save the date</button>
         </section>
 
-        <section className="block">
+        <section className="block reveal">
           <Heading>Counting Down to Forever</Heading>
           <p className="until">Pheras · 12 feb 7:00 PM</p>
           <div className="countdown">
@@ -136,7 +161,7 @@ export default function Invitation() {
           </div>
         </section>
 
-        <section className="block">
+        <section className="block reveal">
           <Heading>Program Timeline</Heading>
           <div className="program">
             {PROGRAM.map((group) => (
@@ -158,7 +183,7 @@ export default function Invitation() {
           </div>
         </section>
 
-        <section className="block">
+        <section className="block reveal">
           <div className="blessings">
             <p className="blessings-mark" aria-hidden="true">✿</p>
             <h2>With Blessings &amp; Love</h2>

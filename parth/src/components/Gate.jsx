@@ -71,15 +71,19 @@ export default function Gate({ opening, onOpen }) {
         ))}
       </div>
 
-      <button type="button" className="medallion" onClick={onOpen} aria-label="Tap to open the invitation">
-        <Flourish />
-        <span>
-          Tap to
-          <br />
-          Open
-        </span>
-        <Flourish />
-      </button>
+      <div className="medal-wrap">
+        <span className="medal-ring" />
+        <span className="medal-ring late" />
+        <button type="button" className="medallion" onClick={onOpen} aria-label="Tap to open the invitation">
+          <Flourish />
+          <span>
+            Tap to
+            <br />
+            Open
+          </span>
+          <Flourish />
+        </button>
+      </div>
 
       <p className="gate-names">Parth & Dayu</p>
     </div>
