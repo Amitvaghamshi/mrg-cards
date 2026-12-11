@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 
-const WEDDING_DATE = new Date('2027-02-12T17:00:00+05:30')
+const WEDDING_DATE = new Date('2027-02-12T19:00:00+05:30')
 
 function TimeBlock({ value, label }) {
   return (
@@ -59,7 +59,7 @@ export default function Countdown() {
       >
         <p className="font-script text-2xl text-[#8b1538] mb-1">⏳ Counting Every Moment</p>
         <h2 className="font-display text-3xl md:text-4xl text-[#5c0a1e] mb-2">Until We Say &ldquo;I Do&rdquo;</h2>
-        <p className="font-serif text-lg text-[#8b6914] mb-12 italic">Pheras 12 feb 5:00 PM</p>
+        <p className="font-serif text-lg text-[#8b6914] mb-12 italic">Pheras 12 feb 7:00 PM</p>
 
         <div className="flex justify-center gap-3 md:gap-6">
           <TimeBlock value={timeLeft.days} label="Days" />

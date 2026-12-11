@@ -95,7 +95,7 @@ export default function ScratchHeart() {
         <div className="heart-reveal">
           <p>You&apos;re invited</p>
           <strong>12 February 2027</strong>
-          <span>Friday · 5:00 PM</span>
+          <span>Friday · 7:00 PM</span>
         </div>
         <canvas
           ref={canvasRef}

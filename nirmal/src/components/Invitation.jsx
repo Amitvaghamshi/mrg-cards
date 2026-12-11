@@ -4,7 +4,13 @@ import ScratchHeart from './ScratchHeart'
 const ADDRESS = '3, Kiran Chowkdi, Pramukhchaya Society Part D, Yoginagar Society, Surat, Gujarat 395011'
 const MAPS_LINK = 'https://maps.app.goo.gl/7bNNvDprwAeSFGM18?g_st=ic'
 const EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=16&output=embed`
-const PHERAS_AT = new Date('2027-02-12T17:00:00+05:30')
+const PHERAS_AT = new Date('2027-02-12T19:00:00+05:30')
+
+const BLESSINGS = [
+  { text: 'सात जन्मों का बंधन', sub: 'A bond for seven lifetimes' },
+  { text: 'शुभ विवाह', sub: 'Blessed union' },
+  { text: 'सदा सुहागन', sub: 'Everlasting togetherness' },
+]
 
 const PROGRAM = [
   {
@@ -34,7 +40,13 @@ const PROGRAM = [
         note: 'Turmeric, colour, and joy',
       },
       {
-        when: '12 feb 5:00 PM',
+        when: '12 feb 4:30 PM',
+        title: 'Jan Aagman',
+        image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80',
+        note: 'The wedding procession arrives',
+      },
+      {
+        when: '12 feb 7:00 PM',
         title: 'Pheras',
         main: true,
         image: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80',
@@ -152,11 +164,11 @@ function saveDate() {
     'VERSION:2.0',
     'PRODID:-//Nirmal and Hemanshi//Wedding//EN',
     'BEGIN:VEVENT',
-    'DTSTART:20270212T113000Z',
-    'DTEND:20270212T153000Z',
+    'DTSTART:20270212T110000Z',
+    'DTEND:20270212T163000Z',
     'SUMMARY:Nirmal & Hemanshi — Wedding',
     `LOCATION:${ADDRESS}`,
-    'DESCRIPTION:Pheras at 5:00 PM. Raas Garba is on 11 Feb at 8:00 PM. Mandap Muhurat 7:00 AM. Haldi Rasam 8:30 AM.',
+    'DESCRIPTION:Jan Aagman at 4:30 PM. Pheras at 7:00 PM. Raas Garba is on 11 Feb at 8:00 PM. Mandap Muhurat 7:00 AM. Haldi Rasam 8:30 AM.',
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n')
@@ -247,7 +259,7 @@ export default function Invitation() {
 
         <section className="block">
           <SectionHeading>Counting Down to Forever</SectionHeading>
-          <p className="until">Pheras · 12 feb 5:00 PM</p>
+          <p className="until">Pheras · 12 feb 7:00 PM</p>
           <div className="countdown">
             {counts.map(([label, value]) => (
               <div key={label}>
@@ -279,9 +291,20 @@ export default function Invitation() {
 
         <Wave />
 
-        <section className="block narrow">
-          <SectionHeading>Gifts</SectionHeading>
-          <p>Your love, blessings, and presence are the greatest gifts we could ever ask for.</p>
+        <section className="block">
+          <div className="blessings">
+            <p className="blessings-mark" aria-hidden="true">♥</p>
+            <h2>With Blessings &amp; Love</h2>
+            <ul>
+              {BLESSINGS.map((item) => (
+                <li key={item.text} className="blessing">
+                  <p lang="hi">{item.text}</p>
+                  <span>{item.sub}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="blessings-close">Your presence is the greatest gift we could ask for</p>
+          </div>
         </section>
 
         <footer className="end">

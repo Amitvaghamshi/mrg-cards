@@ -29,10 +29,19 @@ const EVENTS = [
     gradient: 'from-yellow-700/80 to-amber-800/80',
   },
   {
+    title: 'Jan Aagman',
+    subtitle: 'The wedding procession arrives',
+    date: '12 feb',
+    time: '4:30 PM',
+    icon: '🎊',
+    image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80',
+    gradient: 'from-rose-900/80 to-fuchsia-900/80',
+  },
+  {
     title: 'Pheras',
     subtitle: 'Seven vows around the sacred fire',
     date: '12 feb',
-    time: '5:00 PM',
+    time: '7:00 PM',
     icon: '🔥',
     image: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80',
     gradient: 'from-red-900/80 to-rose-900/80',
@@ -52,7 +61,7 @@ export default function EventSchedule() {
         <div className="text-center mb-14">
           <p className="font-script text-2xl text-[#8b1538] mb-1">🎊 The Celebrations</p>
           <h2 className="font-display text-3xl md:text-4xl text-[#5c0a1e] mb-2">Event Schedule</h2>
-          <p className="font-serif text-lg text-[#8b6914] italic">Four beautiful moments of love & tradition</p>
+          <p className="font-serif text-lg text-[#8b6914] italic">Five beautiful moments of love & tradition</p>
         </div>
 
         <div className="space-y-6">
