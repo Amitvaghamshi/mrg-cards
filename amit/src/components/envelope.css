@@ -1,0 +1,43 @@
+/* Envelope intro — premium paper & seal effects */
+.envelope-screen {
+  background:
+    radial-gradient(ellipse at 50% 30%, #b01840 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, #5c0818 0%, transparent 50%),
+    linear-gradient(175deg, #9b1535 0%, #7a0f28 35%, #8b1538 65%, #6b0f22 100%);
+}
+
+.envelope-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.envelope-vignette {
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(30, 0, 10, 0.55) 100%);
+}
+
+@keyframes seal-glow {
+  0%, 100% { filter: drop-shadow(0 0 18px rgba(232, 213, 163, 0.35)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45)); }
+  50% { filter: drop-shadow(0 0 32px rgba(232, 213, 163, 0.65)) drop-shadow(0 8px 28px rgba(0, 0, 0, 0.5)); }
+}
+
+.seal-glow {
+  animation: seal-glow 3s ease-in-out infinite;
+}
+
+@keyframes tap-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.tap-ring {
+  animation: tap-ring 2s ease-out infinite;
+}
+
+@keyframes text-glow {
+  0%, 100% { text-shadow: 0 2px 12px rgba(0,0,0,0.4), 0 0 20px rgba(255,255,255,0.1); }
+  50% { text-shadow: 0 2px 16px rgba(0,0,0,0.5), 0 0 30px rgba(255,255,255,0.25); }
+}
+
+.invite-text-glow {
+  animation: text-glow 3s ease-in-out infinite;
+}
