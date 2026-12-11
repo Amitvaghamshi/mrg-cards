@@ -94,10 +94,14 @@ function Timeline({ groups }) {
           <ol>
             {group.items.map((item) => (
               <li key={item.title} className={item.main ? 'ceremony main' : 'ceremony'}>
-                <img src={item.image} alt="" />
-                <time>{item.when}</time>
-                <h3>{item.title}</h3>
-                <p>{item.note}</p>
+                <figure className="ceremony-photo">
+                  <img src={item.image} alt="" />
+                </figure>
+                <div className="ceremony-copy">
+                  <time>{item.when}</time>
+                  <h3>{item.title}</h3>
+                  <p>{item.note}</p>
+                </div>
               </li>
             ))}
           </ol>

@@ -58,7 +58,8 @@ export default function ScratchHeart() {
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.globalCompositeOperation = 'destination-out'
     ctx.beginPath()
-    ctx.arc((clientX - rect.left) * dpr, (clientY - rect.top) * dpr, 22 * dpr, 0, Math.PI * 2)
+    const radius = Math.max(28, rect.width * 0.085)
+    ctx.arc((clientX - rect.left) * dpr, (clientY - rect.top) * dpr, radius * dpr, 0, Math.PI * 2)
     ctx.fill()
     ctx.restore()
   }
@@ -86,13 +87,15 @@ export default function ScratchHeart() {
   }
 
   return (
-    <div className="scratch-wrap">
+    <div className={`scratch-panel ${revealed ? 'is-open' : ''}`}>
       <div ref={wrapRef} className={`heart ${revealed ? 'is-open' : ''}`}>
+        <svg className="heart-shape" viewBox="0 0 240 220" aria-hidden="true">
+          <path d={HEART} />
+        </svg>
         <div className="heart-reveal">
           <p>You&apos;re invited</p>
           <strong>12 February 2027</strong>
-          <span>Friday</span>
-          <em>5:00 PM</em>
+          <span>Friday · 5:00 PM</span>
         </div>
         <canvas
           ref={canvasRef}

@@ -12,7 +12,7 @@ export default function App() {
     if (opening || open) return
     musicRef.current?.play()
     setOpening(true)
-    window.setTimeout(() => setOpen(true), 1100)
+    window.setTimeout(() => setOpen(true), 1280)
   }
 
   return (
