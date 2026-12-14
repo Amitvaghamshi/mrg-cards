@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState, forwardRef, useImperativeHandle } from 'react'
 import { motion } from 'framer-motion'
-import weddingMusic from '../assets/Din Shagna Da Phillauri 128 Kbps.mp3'
+import weddingMusic from '../assets/mrg-card-music.mp3'
 
 const MusicPlayer = forwardRef(function MusicPlayer({ showControls = true }, ref) {
   const audioRef = useRef(null)

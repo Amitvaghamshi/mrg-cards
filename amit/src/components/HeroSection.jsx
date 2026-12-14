@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import CouplePhoto from './CouplePhoto'
 import './hero.css'
 
@@ -102,38 +101,18 @@ export default function HeroSection() {
 
       {/* Main content — flex-1, vertically centred, safe padding */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full px-6 sm:px-10 pt-10 pb-2 min-h-0">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center text-center w-full max-w-sm"
-        >
-          <motion.p
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="font-script text-2xl sm:text-3xl text-[#8b6914]"
-          >
+        <div className="flex flex-col items-center text-center w-full max-w-sm">
+          <p className="font-script text-2xl sm:text-3xl text-[#8b6914]">
             Wedding Day
-          </motion.p>
+          </p>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.35 }}
-            className="font-display text-sm sm:text-base text-[#5c0a1e]/85 tracking-[0.28em] mt-1"
-          >
+          <p className="font-display text-sm sm:text-base text-[#5c0a1e]/85 tracking-[0.28em] mt-1">
             12 · 02 · 27
-          </motion.p>
+          </p>
 
-          <GoldDivider className="my-4 sm:my-5" />
+          <GoldDivider className="my-3 sm:my-4" />
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.45, type: 'spring', stiffness: 150 }}
-            className="relative hero-float"
-          >
+          <div className="relative hero-float">
             <div className="absolute -inset-3 hero-photo-glow rounded-2xl" />
             <div className="relative">
               <div
@@ -142,58 +121,37 @@ export default function HeroSection() {
               />
               <CouplePhoto
                 variant="hero"
-                className="relative !w-[130px] sm:!w-[150px] !border-2 !border-[#fffdf8] shadow-md"
+                className="relative !border-2 !border-[#fffdf8] shadow-md"
               />
             </div>
-          </motion.div>
+          </div>
 
-          <GoldDivider className="my-4 sm:my-5" />
+          <GoldDivider className="my-3 sm:my-4" />
 
-          <motion.h1
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6, type: 'spring', stiffness: 110 }}
-            className="font-script text-[2.4rem] sm:text-[2.85rem] md:text-[3.2rem] gold-shimmer leading-[1.1]"
-          >
+          <h1 className="font-script text-[2.4rem] sm:text-[2.85rem] md:text-[3.2rem] gold-shimmer leading-[1.1]">
             Amit & Bhumika
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.75 }}
-            className="font-serif text-[13px] sm:text-sm text-[#8b6914] italic mt-3 leading-relaxed max-w-[280px]"
-          >
+          <p className="font-serif text-[13px] sm:text-sm text-[#8b6914] italic mt-3 leading-relaxed max-w-[280px]">
             Together with their families, invite you to celebrate their union
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.85 }}
-            className="mt-4 px-4 py-1.5 rounded-full border border-[#c9a227]/30"
-          >
+          <div className="mt-4 px-4 py-1.5 rounded-full border border-[#c9a227]/30">
             <span className="font-display text-[9px] sm:text-[10px] uppercase tracking-[0.26em] text-[#5c0a1e]/75">
               Surat · Gujarat
             </span>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
 
-      {/* Scroll — own row, never overlaps content */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="relative z-10 shrink-0 flex flex-col items-center pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3"
-      >
+      <div className="relative z-10 shrink-0 flex flex-col items-center pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3">
         <div className="hero-scroll-bounce flex flex-col items-center gap-0.5">
           <span className="font-script text-sm sm:text-base text-[#8b6914]/70">Scroll down</span>
           <svg className="w-4 h-4 text-[#c9a227]/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7" />
           </svg>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

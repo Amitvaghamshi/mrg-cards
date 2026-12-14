@@ -42,7 +42,7 @@ body {
 
 .couple-photo {
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
 }
 .paper-texture {
   position: relative;
@@ -87,6 +87,43 @@ body {
 
 .floating-petal {
   animation: float-petal 6s ease-in-out infinite;
+}
+
+.invite-stage.is-held {
+  pointer-events: none;
+}
+
+.flower-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  visibility: hidden;
+}
+
+.flower-field.is-on {
+  visibility: visible;
+}
+
+.flower {
+  position: absolute;
+  top: -8vh;
+  display: block;
+  animation-name: flower-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.flower-field.is-on .flower {
+  animation-play-state: running;
+}
+
+@keyframes flower-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--sway), 55vh, 0) rotate(180deg); }
+  100% { transform: translate3d(0, 115vh, 0) rotate(360deg); }
 }
 
 /* Custom scrollbar */

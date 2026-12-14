@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { motion } from 'framer-motion'
 import FallingFlowers from './FallingFlowers'
 import HeroSection from './HeroSection'
@@ -9,16 +10,15 @@ import EventSchedule from './EventSchedule'
 import Blessings from './Blessings'
 import MapSection from './MapSection'
 
-export default function MainWebsite() {
+function MainWebsite({ revealed = false }) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1.2 }}
-      className="relative min-h-screen"
+    <div
+      className={`invite-stage relative min-h-screen ${revealed ? 'is-revealed' : 'is-held'}`}
       style={{ background: 'linear-gradient(180deg, #faf6ef 0%, #f5ede0 50%, #faf6ef 100%)' }}
+      inert={revealed ? undefined : true}
+      aria-hidden={revealed ? undefined : true}
     >
-      <FallingFlowers />
+      <FallingFlowers active={revealed} />
 
       <HeroSection />
 
@@ -64,6 +64,8 @@ export default function MainWebsite() {
           <p className="font-script text-2xl text-[#8b1538]/60 mt-8">Until we meet again 🪷</p>
         </motion.div>
       </footer>
-    </motion.div>
+    </div>
   )
 }
+
+export default memo(MainWebsite)

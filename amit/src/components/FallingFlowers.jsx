@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion'
-
 const COLORS = {
   marigold: ['#e8a317', '#f5c842', '#d4920a'],
   rose: ['#e8a0a0', '#d4788a', '#f0b8c0'],
@@ -80,36 +78,26 @@ function createFlowers(count) {
 
 const FLOWERS = createFlowers(36)
 
-export default function FallingFlowers() {
+export default function FallingFlowers({ active = false }) {
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-[1]">
+    <div className={`flower-field ${active ? 'is-on' : ''}`} aria-hidden="true">
       {FLOWERS.map((flower) => (
-        <motion.div
+        <span
           key={flower.id}
-          className="absolute"
+          className="flower"
           style={{
             left: flower.left,
             width: flower.size,
             height: flower.size,
             zIndex: flower.layer,
             opacity: flower.opacity,
-          }}
-          initial={{ y: '-5vh', rotate: 0, x: 0 }}
-          animate={{
-            y: ['-5vh', '105vh'],
-            x: [0, flower.sway, -flower.sway * 0.6, flower.sway * 0.4, 0],
-            rotate: [0, 180, 360, 540, 720],
-          }}
-          transition={{
-            duration: flower.duration,
-            delay: flower.delay,
-            repeat: Infinity,
-            ease: 'linear',
-            x: { duration: flower.duration, ease: 'easeInOut' },
+            animationDuration: `${flower.duration}s`,
+            animationDelay: `${-flower.delay}s`,
+            '--sway': `${flower.sway}px`,
           }}
         >
           <PetalSvg type={flower.type} color={flower.color} />
-        </motion.div>
+        </span>
       ))}
     </div>
   )
