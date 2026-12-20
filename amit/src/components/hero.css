@@ -1,46 +1,79 @@
-/* Hero — full viewport, no card box */
-.hero-section {
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(201, 162, 39, 0.14) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(139, 21, 56, 0.07) 0%, transparent 50%),
-    linear-gradient(180deg, #fffdf8 0%, #faf6ef 50%, #f3ebe0 100%);
+header {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 70% 50%, #fffbf0, #ffefdc 70%, #f7d2b4);
 }
-
-.hero-arch-overlay {
+header::before {
+  content: "";
   position: absolute;
-  inset: 0;
+  inset: 14px;
+  border: 4px double #ad6e2759;
+}
+.hero {
+  min-height: 100svh;
+  padding-block: 60px;
+  animation: approach 1.5s .8s cubic-bezier(.2,.6,.3,1) both;
+}
+@keyframes approach { from { transform: scale(.89) } }
+.portrait {
+  border-radius: 50% 50% 5px 5px / 35% 35% 5px 5px;
+  width: min(89%,395px);
+  margin: auto;
+  padding: 7px;
+  border: 1px solid #b38142;
+  outline: 1px solid #b38142;
+  outline-offset: 4px;
+  box-shadow: 0 24px 46px #884b2929;
+}
+.portrait img {
   width: 100%;
-  height: 100%;
-  pointer-events: none;
+  aspect-ratio: 2/3;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: top center;
 }
-
-.hero-photo-glow {
-  background: radial-gradient(ellipse at center, rgba(201, 162, 39, 0.2) 0%, transparent 70%);
+.hero .portrait { width: min(88%, 47svh,430px) }
+.welcome { animation: arrive .9s .65s backwards }
+.welcome .ganesh { margin: 0 auto 13px; width: 72px; color: var(--wine) }
+.welcome .label:lang(gu) { font-size: 17px; letter-spacing: .04em }
+.welcome h1 {
+  font: 400 min(8vw, 12vh, 119px)/1 var(--script);
+  color: var(--wine);
+  margin: 32px auto 18px;
 }
-
-@keyframes hero-shimmer-line {
-  0%, 100% { opacity: 0.35; transform: scaleX(0.9); }
-  50% { opacity: 1; transform: scaleX(1); }
+.welcome em { display: block; font: italic 400 .47em/1 var(--serif); color: var(--gold); margin-bottom: .23em }
+.welcome .ornament + p { max-width: 380px; margin: 18px auto; font-size: 1.14em; font-style: italic }
+nav { display: flex; justify-content: center; gap: 25px; letter-spacing: .13em; margin-top: 28px; color: var(--wine) }
+nav a { padding: 9px 0; text-decoration-color: #b4792e }
+nav a:hover { text-decoration-thickness: 2px }
+header .petals { opacity: .65 }
+@media (max-width: 760px) {
+  .hero { padding: 50px 0; gap: 30px }
+  .hero .portrait { width: min(50vw, 30svh, 285px) }
+  .welcome .ganesh { display: none }
+  .welcome h1 { font-size: min(12.5vw, 74px); margin: 22px auto 8px }
+  .welcome em { display: inline }
+  .welcome .ornament + p { font-size: 1em; max-width: 90% }
+  .welcome .label, nav { font-size: 11px; letter-spacing: .11em }
+  nav { gap: 18px; margin-top: 15px }
+  header .mandala { top: 20%; width: 140vw }
+  .story .portrait { width: min(72%,320px) }
 }
-
-.hero-shimmer-line {
-  animation: hero-shimmer-line 3s ease-in-out infinite;
+@media (min-width: 761px) and (max-aspect-ratio: 4/5) {
+  .hero { grid-template-columns: 1fr; gap: 40px; align-content: center }
+  .hero .portrait { width: min(40vw, 33svh) }
+  .welcome .ganesh { display: none }
+  .welcome h1 { font-size: 10vw }
+  .welcome em { display: inline }
 }
-
-@keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
-.hero-float {
-  animation: hero-float 5s ease-in-out infinite;
-}
-
-@keyframes hero-scroll-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
-}
-
-.hero-scroll-bounce {
-  animation: hero-scroll-bounce 2s ease-in-out infinite;
+@media (min-aspect-ratio: 3/2) and (max-height: 540px) {
+  .hero { grid-template-columns: 2fr 3fr; padding-block: 32px; gap: 18px }
+  .hero .portrait { width: min(84%, 49svh) }
+  .welcome .ganesh { display: none }
+  .welcome .label:lang(gu) { font-size: 14px }
+  .welcome h1 { margin: 14px auto 8px; font-size: 6vw }
+  .welcome em { display: inline }
+  .welcome .ornament + p { margin: 10px auto; font-size: 17px }
+  .welcome .label, nav { font-size: 10px }
+  nav { margin-top: 8px; gap: 16px }
 }

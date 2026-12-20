@@ -1,179 +1,95 @@
-import { useEffect, useRef, useState } from 'react'
+import { Ganesh, Lotus } from './Ornaments'
+import FallingFlowers from './FallingFlowers'
 import './envelope.css'
 
-const BURST = [
-  ['-36vw', '-30vh'],
-  ['30vw', '-34vh'],
-  ['-16vw', '-42vh'],
-  ['18vw', '-16vh'],
-  ['-44vw', '6vh'],
-  ['40vw', '4vh'],
-  ['-10vw', '28vh'],
-  ['14vw', '-6vh'],
-  ['-28vw', '20vh'],
-  ['32vw', '24vh'],
-]
-
-function WaxSeal() {
+function Seal({ onOpen }) {
   return (
-    <div className="seal-glow">
-      <div className="tap-ring" />
-      <div className="tap-ring tap-ring-late" />
-      <svg viewBox="0 0 160 160" className="w-36 h-36 md:w-44 md:h-44">
+    <button type="button" className="seal" onClick={onOpen}>
+      <svg className="filigree" viewBox="-60 -60 120 120" aria-hidden="true">
         <defs>
-          <radialGradient id="sealBase" cx="38%" cy="32%" r="65%">
-            <stop offset="0%" stopColor="#faf3e0" />
-            <stop offset="35%" stopColor="#e8dcc0" />
-            <stop offset="70%" stopColor="#c4b090" />
-            <stop offset="100%" stopColor="#9a8868" />
-          </radialGradient>
-          <radialGradient id="sealInner" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#f0e8d4" />
-            <stop offset="100%" stopColor="#d4c4a8" />
-          </radialGradient>
+          <g id="seal-leaf">
+            <path d="M-7 49Q-7 55 0 59Q7 55 7 49" fill="#9d5721" stroke="#f6ce79"/>
+            <path d="M-5 49Q-4 55 0 57Q4 55 5 49" fill="#ffdf98"/>
+            <path d="M0 50L2 53L0 56L-2 53Z" fill="#a1263d"/>
+            <circle cx="7" cy="52" r="1.6" fill="#ffeec0" stroke="#b88137"/>
+          </g>
         </defs>
-        <ellipse cx="82" cy="88" rx="68" ry="66" fill="rgba(0,0,0,0.25)" />
-        <circle cx="80" cy="80" r="72" fill="url(#sealBase)" />
-        <circle cx="80" cy="80" r="72" fill="none" stroke="#8a7858" strokeWidth="1.5" opacity="0.4" />
-        <circle cx="80" cy="80" r="66" fill="none" stroke="#a89878" strokeWidth="3" opacity="0.6" />
-        <circle cx="80" cy="80" r="62" fill="none" stroke="#7a6848" strokeWidth="1" />
-        <circle cx="80" cy="80" r="56" fill="url(#sealInner)" />
-        {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((angle) => (
-          <g key={angle} transform={`rotate(${angle} 80 80)`}>
-            <path d="M80,26 Q84,30 80,34 Q76,30 80,26" fill="#9a8868" opacity="0.5" />
-            <ellipse cx="80" cy="28" rx="3" ry="5" fill="none" stroke="#8a7858" strokeWidth="0.6" />
-          </g>
+        {Array.from({length: 24}, (_, i) => (
+          <use key={i} href="#seal-leaf" transform={`rotate(${i * 15})`}/>
         ))}
-        <circle cx="80" cy="80" r="48" fill="none" stroke="#8a7858" strokeWidth="0.8" strokeDasharray="3 4" opacity="0.5" />
-        {[45, 135, 225, 315].map((angle) => (
-          <g key={angle} transform={`rotate(${angle} 80 80)`}>
-            <path d="M80,38 Q88,42 80,48 Q72,42 80,38" fill="none" stroke="#7a6848" strokeWidth="0.7" opacity="0.6" />
+      </svg>
+      <span className="ruby">
+        <Lotus />
+        <span>Click Here</span>
+        <svg width="36" height="8" viewBox="0 0 36 8" aria-hidden="true">
+          <path fill="currentColor" d="M0 4L13 3.5V4.5ZM36 4L23 3.5V4.5ZM18 0L21 4L18 8L15 4Z"/>
+        </svg>
+      </span>
+    </button>
+  )
+}
+
+function Bloom({ onDone }) {
+  return (
+    <div className="bloom" aria-hidden="true" onAnimationEnd={event => {
+      if (event.animationName === 'unfurl') onDone()
+    }}>
+      <svg viewBox="-202 -202 404 404">
+        <defs>
+          <linearGradient id="silk" x1="0" y1="0" x2=".3" y2="1">
+            <stop stopColor="#ffac83"/>
+            <stop offset=".4" stopColor="#cf4454"/>
+            <stop offset="1" stopColor="#6b0c2a"/>
+          </linearGradient>
+          <g id="petal" fill="url(#silk)" stroke="#ffdd91" strokeWidth="1">
+            <path d="M0 0C-8-68-77-137 0-199C77-137 8-68 0 0Z"/>
+            <path d="M0-27Q-53-147 0-186Q53-147 0-27Z" fill="none"/>
+            <path d="M0-64Q-24-129 0-161Q24-129 0-64Z" fill="#881537" />
+            <path d="M0-151Q-10-124 0-106Q10-124 0-151Z" fill="#ffc978"/>
+            <circle cy="-172" r="3" fill="#ffe4ae"/>
           </g>
-        ))}
-        <circle cx="80" cy="82" r="34" fill="#ddd0b4" opacity="0.35" />
-        <text
-          x="80"
-          y="92"
-          textAnchor="middle"
-          fontFamily="'Great Vibes', cursive"
-          fontSize="38"
-          fill="#5c4838"
-        >
-          A&amp;B
-        </text>
-        <ellipse cx="62" cy="58" rx="28" ry="18" fill="rgba(255,255,255,0.15)" transform="rotate(-20 62 58)" />
+          <g id="whorl">
+            {Array.from({length: 16}, (_, i) => (
+              <use key={i} href="#petal" transform={`rotate(${i * 22.5})`}/>
+            ))}
+          </g>
+        </defs>
+        <use href="#whorl"/>
+        <use href="#whorl" transform="rotate(11.25) scale(.77)"/>
+        <use href="#whorl" transform="scale(.53)"/>
+        <use href="#whorl" transform="rotate(11.25) scale(.35)"/>
       </svg>
     </div>
   )
 }
 
-export default function EnvelopeIntro({ onOpenStart, onDone }) {
-  const [leaving, setLeaving] = useState(false)
-  const finished = useRef(false)
-
-  const finish = () => {
-    if (finished.current) return
-    finished.current = true
-    onDone?.()
-  }
-
-  useEffect(() => {
-    if (!leaving) return undefined
-    const timer = setTimeout(finish, 2100)
-    return () => clearTimeout(timer)
-  }, [leaving])
-
-  const handleOpen = () => {
-    if (leaving) return
-    setLeaving(true)
-    try {
-      onOpenStart?.()
-    } catch {
-      /* Music must never block the opening. */
-    }
-  }
-
-  const handleAnimationEnd = (event) => {
-    if (event.animationName !== 'letter-rise') return
-    finish()
-  }
-
+export default function EnvelopeIntro({ opening, onOpen, onDone }) {
   return (
-    <div
-      className={`envelope-screen ${leaving ? 'is-leaving' : ''}`}
-      onAnimationEnd={handleAnimationEnd}
-    >
-      <div className="door-scene" aria-hidden="true">
-        <div className="door door-left" />
-        <div className="door door-right" />
-      </div>
-
-      <div className="open-letter" aria-hidden="true">
-        <p className="font-display letter-kicker">You&apos;re invited</p>
-        <p className="font-script letter-names">Amit &amp; Bhumika</p>
-        <div className="letter-rule" />
-        <p className="font-display letter-date">12 · 02 · 2027</p>
-        <p className="font-serif letter-place">Surat · Gujarat</p>
-      </div>
-      <div className="open-shimmer" aria-hidden="true" />
-
-      <button
-        type="button"
-        className="gate-veil"
-        onClick={handleOpen}
-        disabled={leaving}
-        aria-label="Tap to reveal wedding invitation"
-      >
-        <div className="env-glow" />
-        {Array.from({ length: 12 }, (_, i) => (
-          <span
-            key={i}
-            className={`env-petal ${i % 2 ? 'rose' : ''}`}
-            style={{
-              left: `${8 + ((i * 15) % 84)}%`,
-              animationDelay: `${-i * 0.6}s`,
-              animationDuration: `${11 + (i % 4)}s`,
-              width: `${8 + (i % 3) * 2}px`,
-            }}
-          />
-        ))}
-        {BURST.map(([dx, dy], i) => (
-          <span
-            key={`burst-${dx}`}
-            className={`burst-petal ${i % 2 ? 'rose' : ''}`}
-            style={{ '--dx': dx, '--dy': dy, animationDelay: `${i * 0.025}s` }}
-          />
-        ))}
-
-        <div className="gate-copy">
-          <p className="lift font-script text-white text-5xl md:text-6xl invite-text-glow leading-none">
-            Amit & Bhumika
-          </p>
-          <p className="lift font-display text-[11px] md:text-xs tracking-[0.32em] uppercase text-[#f5e6b8] mt-2">
-            12 · 02 · 2027
-          </p>
-          <p className="tap-line font-script text-white text-2xl md:text-3xl mt-6 mb-5 tap-pulse invite-text-glow">
-            Tap to Reveal
-          </p>
-          <div className="seal-stage">
-            <span className="burst-ring" />
-            <span className="burst-ring ring-2" />
-            <span className="burst-ring ring-3" />
-            <div className="seal-float">
-              <WaxSeal />
-            </div>
-          </div>
-          <p className="lift font-script text-white text-2xl md:text-3xl mt-8 md:mt-10 invite-text-glow">
-            To new beginnings!
-          </p>
+    <>
+      <div className="entrance">
+        <FallingFlowers />
+        <div className="cover">
+          <Ganesh />
+          <p className="label ornament">The wedding of</p>
+          <h1>Amit <em>&amp;</em> Bhumika</h1>
+          <div className="ornament"><Lotus /></div>
+          <p className="date">12 February 2027</p>
+          <p className="place">Surat, Gujarat</p>
+          <Seal onOpen={onOpen}/>
         </div>
-
-        <div className="gate-hint" aria-hidden="true">
-          <div className="scroll-mouse">
-            <span />
-          </div>
+        {opening && <Bloom onDone={onDone}/>}
+      </div>
+      {opening && (
+        <div className="stardust" aria-hidden="true">
+          {Array.from({length: 36}, (_, i) => (
+            <i key={i} style={{
+              '--angle': (i * 137.5) + 'deg',
+              '--travel': (38 + (i * 13 % 56)) + 'vmax',
+              animationDelay: (.52 + i % 7 * .035) + 's',
+            }}/>
+          ))}
         </div>
-      </button>
-    </div>
+      )}
+    </>
   )
 }

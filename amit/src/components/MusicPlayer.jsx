@@ -1,90 +1,31 @@
-import { useRef, useEffect, useState, forwardRef, useImperativeHandle } from 'react'
-import { motion } from 'framer-motion'
+import { useRef, useState, useImperativeHandle } from 'react'
 import weddingMusic from '../assets/mrg-card-music.mp3'
 
-const MusicPlayer = forwardRef(function MusicPlayer({ showControls = true }, ref) {
-  const audioRef = useRef(null)
+export default function MusicPlayer({ ref, showControls }) {
+  const audio = useRef(null)
   const [playing, setPlaying] = useState(false)
-  const [needsInteraction, setNeedsInteraction] = useState(false)
 
-  useImperativeHandle(ref, () => ({
-    play: () => {
-      const audio = audioRef.current
-      if (!audio) return Promise.reject()
-      audio.volume = 0.5
-      return audio.play()
-        .then(() => {
-          setPlaying(true)
-          setNeedsInteraction(false)
-        })
-        .catch(() => {
-          setNeedsInteraction(true)
-        })
-    },
-  }))
-
-  useEffect(() => {
-    const audio = audioRef.current
-    if (audio) audio.volume = 0.5
-  }, [])
-
-  const toggle = () => {
-    const audio = audioRef.current
-    if (!audio) return
-    if (playing) {
-      audio.pause()
-      setPlaying(false)
-    } else {
-      audio.play()
-        .then(() => {
-          setPlaying(true)
-          setNeedsInteraction(false)
-        })
-        .catch(() => setNeedsInteraction(true))
-    }
+  function play() {
+    audio.current.volume = .5
+    audio.current.play().catch(() => setPlaying(false))
   }
+  useImperativeHandle(ref, () => ({ play }))
 
   return (
     <>
-      <audio ref={audioRef} src={weddingMusic} loop preload="auto" />
-
-      {showControls && needsInteraction && (
-        <motion.button
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          onClick={toggle}
-          className="fixed bottom-24 right-4 md:bottom-8 md:right-24 z-50 px-5 py-3 rounded-full font-display text-xs uppercase tracking-widest text-[#5c0a1e] shadow-lg cursor-pointer border-none"
-          style={{ background: 'linear-gradient(135deg, #f5e6b8, #c9a227)' }}
-        >
-          🎵 Tap for music
-        </motion.button>
-      )}
-
+      <audio ref={audio} src={weddingMusic} loop preload="metadata"
+        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
       {showControls && (
-        <motion.button
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.5, type: 'spring' }}
-          onClick={toggle}
-          className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-xl cursor-pointer border-2 border-[#c9a227]/50"
-          style={{
-            background: playing
-              ? 'linear-gradient(135deg, #8b1538, #5c0a1e)'
-              : 'linear-gradient(135deg, #5c0a1e, #3d0815)',
-          }}
+        <button className="music" type="button"
           aria-label={playing ? 'Pause music' : 'Play music'}
-        >
-          {playing ? (
-            <motion.div animate={{ rotate: 360 }} transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}>
-              <span className="text-2xl">🎶</span>
-            </motion.div>
-          ) : (
-            <span className="text-2xl opacity-60">🔇</span>
-          )}
-        </motion.button>
+          onClick={() => playing ? audio.current.pause() : play()}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M9 17V5l12-3v13h-2V7L11 9v8Z"/>
+            <ellipse cx="7" cy="17" rx="4" ry="3"/><ellipse cx="17" cy="15" rx="4" ry="3"/>
+            {!playing && <path d="M2 2l20 20" stroke="currentColor" strokeWidth="2"/>}
+          </svg>
+        </button>
       )}
     </>
   )
-})
-
-export default MusicPlayer
+}

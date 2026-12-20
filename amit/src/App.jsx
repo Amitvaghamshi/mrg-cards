@@ -1,36 +1,31 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import EnvelopeIntro from './components/EnvelopeIntro'
 import MainWebsite from './components/MainWebsite'
 import MusicPlayer from './components/MusicPlayer'
 
 export default function App() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [phase, setPhase] = useState('closed')
+  const invitation = useRef(null)
   const musicRef = useRef(null)
 
-  useEffect(() => {
-    if (isOpen) return undefined
-    const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    window.scrollTo(0, 0)
-    return () => {
-      document.body.style.overflow = previous
-    }
-  }, [isOpen])
-
-  const handleOpenStart = () => {
+  function open(event) {
+    if (phase !== 'closed') return
     musicRef.current?.play()
+    const seal = event.currentTarget.getBoundingClientRect()
+    invitation.current.style.setProperty('--seal-y', (seal.top + seal.height / 2) + 'px')
+    setPhase(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'open' : 'opening')
   }
 
   return (
-    <>
-      <MainWebsite revealed={isOpen} />
-      {!isOpen && (
-        <EnvelopeIntro
-          onOpenStart={handleOpenStart}
-          onDone={() => setIsOpen(true)}
-        />
-      )}
-      <MusicPlayer ref={musicRef} showControls={isOpen} />
-    </>
+    <MotionConfig reducedMotion="user">
+      <div ref={invitation} className={phase}>
+        {phase !== 'closed' && <MainWebsite revealed={phase === 'open'} />}
+        {phase !== 'open' && (
+          <EnvelopeIntro opening={phase === 'opening'} onOpen={open} onDone={() => setPhase('open')} />
+        )}
+        <MusicPlayer ref={musicRef} showControls={phase === 'open'} />
+      </div>
+    </MotionConfig>
   )
 }
